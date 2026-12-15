@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Generated data: rebuilt by `python plant_errors.py` and `python experiments.py`
+# (results/ IS kept: the demo replays it)
+data/
+*.log
+
+# Local tools and secrets
+.claude/
+.streamlit/secrets.toml
+.env
+
+# Private notes: interview practice and resume lines stay on this computer
+interview-notes.md
