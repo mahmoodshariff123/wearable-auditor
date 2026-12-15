@@ -2,6 +2,8 @@
 
 **Can an AI catch the errors in wearable health data before an app, or an AI assistant, relies on it?**
 
+**[Live demo: wearable-auditor-shariff.streamlit.app](https://wearable-auditor-shariff.streamlit.app/)**
+
 Health apps and AI assistants increasingly read smartwatch data through unified health-data APIs. If that data has a units mix-up, a day stamped with the wrong time zone, or one night of sleep delivered twice, every chart, score and piece of advice built on it is wrong, and an AI assistant will repeat it confidently.
 
 Wearable Data Auditor is a benchmark that measures this. It writes ten days of synthetic wearable data per user in the **[Terra Unified API](https://docs.tryterra.co/reference/health-and-fitness-api/data-models) Daily and Sleep format**, hides known data-quality errors in it (plus innocent look-alikes that only *seem* wrong), and scores three detectors against a hidden answer key:
@@ -12,7 +14,7 @@ Wearable Data Auditor is a benchmark that measures this. It writes ten days of s
 | **Claude, reading** | Claude audits the export on its own (Claude Haiku 5.5). |
 | **Claude + calculator** | The *same* prompt plus one tool: a safe calculator. Nothing else changes, so any difference comes from the tool. |
 
-The demo (`streamlit run app.py`) replays saved runs and never calls the API.
+The [live demo](https://wearable-auditor-shariff.streamlit.app/) (or `streamlit run app.py`) replays saved runs and never calls the API.
 
 *An independent portfolio project, not affiliated with Terra. All users and data are synthetic.*
 
