@@ -7,13 +7,17 @@ on:
 jobs:
   offline-tests:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 3.13 is what I develop on; 3.14 is what Streamlit Cloud runs the demo on.
+        python-version: ["3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install
-        run: pip install -r requirements.txt
+      - name: Install (binary packages only, as Streamlit Cloud needs)
+        run: pip install --only-binary=:all: -r requirements.txt
       - name: Run the offline tests (a fake Claude, so no API key and no cost)
         run: python -m unittest discover tests -v
