@@ -18,6 +18,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install (binary packages only, as Streamlit Cloud needs)
-        run: pip install --only-binary=:all: -r requirements.txt
+        run: |
+          pip install --only-binary=:all: -r requirements.txt
       - name: Run the offline tests (a fake Claude, so no API key and no cost)
         run: python -m unittest discover tests -v
