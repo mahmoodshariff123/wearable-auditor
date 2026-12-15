@@ -16,6 +16,8 @@ The demo (`streamlit run app.py`) replays saved runs and never calls the API.
 
 *An independent portfolio project, not affiliated with Terra. All users and data are synthetic.*
 
+![The demo's Results tab: scores for each detector at both levels](docs/demo.png)
+
 ## Results
 
 Measured on 15 December 2026 with fresh batches. Every number is in [`results/summary.md`](results/summary.md); the raw runs (exports, answer keys, findings, token counts, Claude's reasoning summaries) are in `results/`.
